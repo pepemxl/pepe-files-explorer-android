@@ -1,0 +1,35 @@
+[package]
+name = "filedeck-core"
+version = "0.1.0"
+edition = "2021"
+description = "CPU-intensive filesystem indexing + search core for the FileDeck Android explorer"
+license = "MIT"
+
+[lib]
+name = "filedeck_core"
+# cdylib -> the .so consumed by Android via JNI/UniFFI.
+# staticlib/rlib -> host unit tests and the uniffi-bindgen binary.
+crate-type = ["cdylib", "staticlib", "lib"]
+
+[dependencies]
+uniffi = { version = "0.28", features = ["cli"] }
+rusqlite = { version = "0.31", features = ["bundled"] } # bundled SQLite enables FTS5
+walkdir = "2.5"
+rayon = "1.10"
+thiserror = "1.0"
+
+[build-dependencies]
+uniffi = { version = "0.28", features = ["build"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[[bin]]
+# Used by Gradle (rust-android-gradle) to generate the Kotlin bindings.
+name = "uniffi-bindgen"
+path = "src/bin/uniffi-bindgen.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
