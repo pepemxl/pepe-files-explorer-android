@@ -1,0 +1,10 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Simple folder glyph centered in the adaptive safe zone. -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M36,42 h13 l5,6 h18 a3,3 0 0 1 3,3 v18 a3,3 0 0 1 -3,3 H36 a3,3 0 0 1 -3,-3 V45 a3,3 0 0 1 3,-3 z" />
+</vector>

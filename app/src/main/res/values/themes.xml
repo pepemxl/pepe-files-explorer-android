@@ -1,0 +1,9 @@
+<resources>
+    <!-- Bare XML host theme; the real theming is done in Compose (ui/theme/Theme.kt). -->
+    <style name="Theme.FileDeck" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/fd_bg</item>
+        <item name="android:statusBarColor">@color/fd_bg</item>
+        <item name="android:navigationBarColor">@color/fd_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

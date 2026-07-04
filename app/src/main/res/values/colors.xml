@@ -1,0 +1,5 @@
+<resources>
+    <!-- Matches the design's dark shell background so the splash/window has no flash. -->
+    <color name="fd_bg">#0F1216</color>
+    <color name="ic_launcher_background">#3B82F6</color>
+</resources>
