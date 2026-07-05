@@ -62,4 +62,16 @@ cd rust/filedeck-core && cargo test        # walk + FTS5 + recents/categorías
   (`NearbyReceiver`, base TCP), bóveda con BiometricPrompt (UI lista, cifrado por integrar).
 - Las fuentes IBM Plex del diseño usan el fallback del sistema; suelta los `.ttf` en
   `app/src/main/res/font/` y ajusta `ui/theme/Type.kt` para fidelidad tipográfica total.
-```
+
+
+## Detalles para hemerar el apk firmado localmente
+
+- Usa gradlew.bat y las mismas rutas de salida que el Makefile; release-signed/bundle pasan `-Psigned` para activar la firma con tu `keystore.properties.`
+- Overrides del keystore por variables de entorno en cmd:
+    - `set KEY_ALIAS=miapp`
+    - `set STORE_PASS=miSecreto`
+    - `set KEY_PASS=miSecreto`
+    - `make keystore`
+- Genera app\release.jks (con keytool del JDK) y escribe keystore.properties con `storeFile=release.jks` (ruta relativa al módulo app\, como espera Gradle).
+- Propaga el código de error: si Gradle/cargo fallan, imprime BUILD FALLIDO y sale con exit /b 1.
+
